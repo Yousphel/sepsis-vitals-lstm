@@ -3,7 +3,7 @@
 Code for the MSc Computer Science thesis *"A Missingness-Aware LSTM for Early Sepsis Prediction from Routine Vital Signs: Cross-Hospital Robustness and Explanation Faithfulness"*, Kwame Nkrumah University of Science and Technology (KNUST), Kumasi, Ghana.
 
 - **Author:** Eric Kofi Nyarkoh Abronoma
-- **Supervisor:** Prof. Ussif Najim
+- **Supervisor:** Prof. Ussiph Najim
 
 ## What this study does
 
