@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the thesis and the PhysioNet/CinC 2019 data."
+title: "A Missingness-Aware LSTM for Early Sepsis Prediction from Routine Vital Signs: Cross-Hospital Robustness and Explanation Faithfulness (code)"
+type: software
+authors:
+  - family-names: "Abronoma"
+    given-names: "Eric Kofi Nyarkoh"
+    affiliation: "Kwame Nkrumah University of Science and Technology, Kumasi, Ghana"
+license: MIT
+date-released: "2026-12-05"
+references:
+  - type: thesis
+    title: "A Missingness-Aware LSTM for Early Sepsis Prediction from Routine Vital Signs: Cross-Hospital Robustness and Explanation Faithfulness"
+    authors:
+      - family-names: "Abronoma"
+        given-names: "Eric Kofi Nyarkoh"
+    thesis-type: "MSc thesis"
+    institution:
+      name: "Kwame Nkrumah University of Science and Technology"
+    year: 2027

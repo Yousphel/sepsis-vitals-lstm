@@ -1,0 +1,11 @@
+# Data and large outputs are not stored in the repository
+*.psv
+*.parquet
+*.npz
+*.pkl
+*.pt
+*.onnx
+data/
+training/
+__pycache__/
+.ipynb_checkpoints/
