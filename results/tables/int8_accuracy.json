@@ -1,0 +1,26 @@
+{
+ "test_A": {
+  "FP32": {
+   "AUROC": 0.7355,
+   "AUPRC": 0.045
+  },
+  "INT8": {
+   "AUROC": 0.735,
+   "AUPRC": 0.0447
+  },
+  "max_abs_diff_in_p": 0.3948,
+  "mean_abs_diff_in_p": 0.00456
+ },
+ "test_B": {
+  "FP32": {
+   "AUROC": 0.6341,
+   "AUPRC": 0.0153
+  },
+  "INT8": {
+   "AUROC": 0.6342,
+   "AUPRC": 0.0153
+  },
+  "max_abs_diff_in_p": 0.2305,
+  "mean_abs_diff_in_p": 0.00532
+ }
+}
