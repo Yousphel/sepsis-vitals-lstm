@@ -1,0 +1,5 @@
+split,hours,negative,positive,positive_pct
+train,548184,540666,7518,1.37
+val,117544,115936,1608,1.37
+test_A,118091,116477,1614,1.37
+test_B,758026,751215,6811,0.9

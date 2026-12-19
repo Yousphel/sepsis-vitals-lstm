@@ -3,7 +3,7 @@
 Code for the MSc Computer Science thesis *"A Missingness-Aware LSTM for Early Sepsis Prediction from Routine Vital Signs: Cross-Hospital Robustness and Explanation Faithfulness"*, Kwame Nkrumah University of Science and Technology (KNUST), Kumasi, Ghana.
 
 - **Author:** Eric Kofi Nyarkoh Abronoma
-- **Supervisor:** Prof. Ussiph Najim
+- **Supervisor:** Prof. Ussif Najim
 
 ## What this study does
 
@@ -35,7 +35,7 @@ notebooks/          Kaggle notebooks, run in numerical order
 src/sepsis_utils.py Shared code (cleaning, onset recovery, masks/Δt, windows, SIRS, splits).
                     A copy for reading; notebook 02 writes the version the other notebooks import.
 results/tables/     Summary results (no patient-level data except 20 de-identified PhysioNet IDs)
-results/figures/    Figures made by notebook 09 (ROC/PR, calibration, degradation, IG heatmaps)
+results/figures/    Figures made by notebooks 09 and 14
 requirements.txt    Python packages with pinned versions (from notebook 00)
 CITATION.cff        How to cite this work
 ```
@@ -58,15 +58,16 @@ Input files are found automatically wherever Kaggle mounts them.
 | 04a | 04a-tune-lstm | 02 | GPU | `best_hp.json` |
 | 04b | 04b-final-neural | 02, 04a | GPU (T4 ×2) | GRU and LSTM models and predictions (3 horizons × 5 seeds) |
 | 04c | 04c-ablations | 02, 04a | GPU | ablation and sensitivity predictions |
-| 05 | 05-evaluation | 03, 04b, 04c, 13 | CPU | metrics and significance tables |
+| 05 | 05-evaluation | 03, 04b, 04c, 13 | CPU | metrics (with TP/FP/FN/TN and accuracy), confusion counts, significance tables |
 | 06 | 06-robustness | 02, 03, 04a, 04b | GPU or CPU | degradation table |
 | 07 | 07-explain | 02, 04a, 04b | CPU (Internet on) | deletion test, attribution shares |
 | 08 | 08-onnx-benchmark | 04a, 04b | CPU (Internet on) | `m7.onnx`, `m7_int8.onnx`, latency |
-| 09 | 09-figures | 02, 03, 04a, 04b, 06 | CPU (Internet on) | Figures 4.1–4.4 |
+| 09 | 09-figures | 02, 03, 04a, 04b, 06 | CPU (Internet on) | ROC/PR curves (thesis Figure 4.4), calibration, degradation and IG heatmap figures |
 | 10 | 10-extra-checks | 02, 03, 04b, 08 | CPU (Internet on) | onset check, operating points, INT8 accuracy |
 | 11 | 11-tune-comparators | 02, 04a | GPU | grid search for M5 and M6, `tuned_test_results.csv` |
 | 12 | 12-reverse-check | 01, 02, 04a | GPU | develop on B, test on A, `reverse_summary.csv` |
 | 13 | 13-pattern-only | 02, 04a | GPU | masks and Δt only model, `pattern_only_summary.csv`, predictions for 05 |
+| 14 | 14-chapter4-figures | 02, 04b, 05 | CPU | thesis Figures 4.1–4.3 (class distribution, M7 learning curves from the 04b log, confusion matrix); no training |
 
 ## Results files and where they appear in the thesis
 
@@ -75,9 +76,13 @@ Input files are found automatically wherever Kaggle mounts them.
 | `results/tables/metrics_mean_sd.csv` | Mean and SD over 5 seeds of every metric, by model, horizon and test set | Chapter 4: Tables 4.1 and 4.2 and the results text |
 | `results/tables/significance_tests.csv` | DeLong and patient-level bootstrap tests with Holm adjustment | Chapter 4: statistical significance testing |
 | `results/tables/operating_points_70_80_90.csv` | Sensitivity, specificity, PPV and alarms per patient-day at 70/80/90% sensitivity | Chapter 4: domain interpretation (alarm burden) |
+| `results/tables/confusion_counts.csv` | Mean and SD over 5 seeds of TP, FP, FN and TN at the 80%-sensitivity threshold | Chapter 4: confusion matrix analysis (Figure 4.3) |
+| `results/tables/class_counts_H6.csv` | Positive and negative patient-hours per split at 6 hours | Chapter 4: Figure 4.1 |
+| `results/tables/m7_epoch_log_H6.csv` | Validation AUPRC per epoch for M7 (6 hours, 5 seeds), from the 04b log | Chapter 4: Figure 4.2 |
 | `results/tables/int8_accuracy.json` | Accuracy of the 8-bit ONNX model against the full-precision model | Chapter 4: deployment check |
 | `results/tables/onset_check_20_patients.csv` | Onset recovery checked on 20 de-identified PhysioNet patients | Chapter 3: label construction |
-| `results/figures/*.png` | Figures produced by notebook 09 | Supporting figures. File names follow notebook 09, not the thesis figure numbers |
+| `results/figures/Fig4_*` from notebook 14 | Class distribution, M7 learning curves, confusion matrix | Chapter 4: Figures 4.1, 4.2 and 4.3 |
+| `results/figures/*.png` from notebook 09 | ROC/PR, calibration, degradation, IG heatmaps | ROC/PR is Figure 4.4; the others are supporting figures. File names follow notebook 09, not the thesis figure numbers |
 
 The thesis figures 2.1, 2.2 and 3.1 are hand-drawn diagrams and are not stored here.
 
