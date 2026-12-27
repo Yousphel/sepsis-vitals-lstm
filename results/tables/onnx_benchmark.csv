@@ -1,0 +1,3 @@
+model,size_KB,median_ms,p95_ms,cpu
+m7.onnx,255.8,0.1608,0.1857,"Intel Xeon @ 2.20GHz (Kaggle), 1 thread"
+m7_int8.onnx,78.1,0.1335,0.1561,"Intel Xeon @ 2.20GHz (Kaggle), 1 thread"

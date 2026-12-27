@@ -1,0 +1,5 @@
+model,split,AUROC_mean,AUROC_std,AUPRC_mean,AUPRC_std
+M5_GRU_tuned,test_A,0.746,0.006,0.045,0.001
+M5_GRU_tuned,test_B,0.665,0.008,0.019,0.001
+M6_LSTM_imp_tuned,test_A,0.641,0.01,0.025,0.001
+M6_LSTM_imp_tuned,test_B,0.607,0.025,0.015,0.001

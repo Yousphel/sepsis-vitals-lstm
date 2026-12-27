@@ -1,0 +1,5 @@
+,AUROC,AUROC,AUPRC,AUPRC
+,mean,std,mean,std
+split,,,,
+test_A,0.706,0.013,0.041,0.002
+test_B,0.581,0.008,0.011,0.0
