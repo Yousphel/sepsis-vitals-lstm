@@ -7,7 +7,9 @@ authors:
     given-names: "Eric Kofi Nyarkoh"
     affiliation: "Kwame Nkrumah University of Science and Technology, Kumasi, Ghana"
 license: MIT
-date-released: "2026-12-05"
+version: "1.0.0"
+date-released: "2026-12-27"
+repository-code: "https://github.com/Yousphel/sepsis-vitals-lstm"
 references:
   - type: thesis
     title: "A Missingness-Aware LSTM for Early Sepsis Prediction from Routine Vital Signs: Cross-Hospital Robustness and Explanation Faithfulness"
