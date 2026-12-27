@@ -80,11 +80,21 @@ Input files are found automatically wherever Kaggle mounts them.
 | `results/tables/class_counts_H6.csv` | Positive and negative patient-hours per split at 6 hours | Chapter 4: Figure 4.1 |
 | `results/tables/m7_epoch_log_H6.csv` | Validation AUPRC per epoch for M7 (6 hours, 5 seeds), from the 04b log | Chapter 4: Figure 4.2 |
 | `results/tables/int8_accuracy.json` | Accuracy of the 8-bit ONNX model against the full-precision model | Chapter 4: deployment check |
+| `results/tables/change_in_F1.csv` | F1 at hospital A and B and the change, by model and horizon | Chapter 4: change in F1 between hospitals |
+| `results/tables/pattern_only_summary.csv` | AUROC and AUPRC of the masks-and-Δt-only model (mean and SD over 5 seeds) | Chapter 4: explanation analysis (pattern-only model) |
+| `results/tables/tuning_grid_M7_H6.csv`, `best_hp.json` | Validation AUPRC of the 12 LSTM settings and the chosen one (notebook 04a) | Chapter 3: hyperparameter tuning |
+| `results/tables/robustness_degradation_H6.csv` | AUROC under dropout, gaps and noise, mean and SD over 5 seeds (notebook 06) | Chapter 4: robustness (Figure 4.6) |
+| `results/tables/faithfulness_deletion_test_H6.json` | Deletion test (top-k vs random, Wilcoxon p) and value share of attribution (notebook 07) | Chapter 4: explanation faithfulness |
+| `results/tables/onnx_benchmark.csv` | ONNX model size and single-thread latency, FP32 and INT8 (notebook 08) | Chapter 4: deployment check |
+| `results/tables/tuned_comparators_H6.csv` | M5 and M6 with their own tuned settings (notebook 11) | Chapter 4: sensitivity of the comparison to tuning |
+| `results/tables/reverse_transfer_H6.csv` | Develop on B, test on A, with the AUROC drop (notebook 12) | Chapter 4: reverse transfer check |
 | `results/tables/onset_check_20_patients.csv` | Onset recovery checked on 20 de-identified PhysioNet patients | Chapter 3: label construction |
 | `results/figures/Fig4_*` from notebook 14 | Class distribution, M7 learning curves, confusion matrix | Chapter 4: Figures 4.1, 4.2 and 4.3 |
-| `results/figures/*.png` from notebook 09 | ROC/PR, calibration, degradation, IG heatmaps | ROC/PR is Figure 4.4; the others are supporting figures. File names follow notebook 09, not the thesis figure numbers |
+| `results/figures/*.png` from notebook 09 | ROC/PR, calibration, degradation, IG heatmaps | Thesis Figures 4.4 (`Fig4_1_ROC_PR_H6.png`), 4.5 (`Fig4_2_calibration_M7_H6.png`), 4.6 (`Fig4_3_degradation_H6.png`) and 4.7 (`Fig4_4_IG_heatmaps_M7_H6.png`). File names follow notebook 09, not the thesis figure numbers |
 
 The thesis figures 2.1, 2.2 and 3.1 are hand-drawn diagrams and are not stored here.
+
+The six files in the rows above, from notebooks 04a, 06, 07, 08, 11 and 12, were copied from the printed output saved in each notebook's Kaggle run, because those runs printed the results rather than saving them as files. Re-running the notebook prints the same values.
 
 ## Reproducibility
 
